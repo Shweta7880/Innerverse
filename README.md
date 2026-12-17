@@ -125,3 +125,29 @@ Base URL: `http://localhost:8081`
 | DELETE | `/api/journal/{id}` | Delete a journal entry |
 | GET | `/api/journal/mood/{mood}` | Filter entries by mood |
 | GET | `/api
+
+## 📸 Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Journal History
+![Journal History](screenshots/journal%20history.png)
+
+### Calendar
+![Calendar](screenshots/calendar.png)
+
+### Mood Overview
+![Mood Overview](screenshots/mood%20overview.png)
+
+### Weekly Insights
+![Weekly Insights](screenshots/weekly%20insights.png)
+
+### Monthly Insights
+![Monthly Insights](screenshots/monthly%20insights.png)
+
+### Recurring Patterns
+![Recurring Patterns](screenshots/recurring%20patterns.png)
+
+### Reflection History
+![Reflection History](screenshots/reflection%20history.png)
