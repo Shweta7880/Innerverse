@@ -1,11 +1,11 @@
+
 package com.innerverse.project.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
+import jakarta.persistence.*;
+import org.apache.catalina.User;
+
 import java.time.LocalDateTime;
+
 @Entity
 public class JournalEntry {
 
@@ -13,45 +13,49 @@ public class JournalEntry {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(length = 10000)
     private String journalText;
 
     private String mood;
 
-    // No-argument constructor required by JPA
+    private String aiEmotion;
+    private Double aiConfidence;
+    private String experienceTheme;
+    private String experienceSummary;
+
+    private LocalDateTime createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = true)
+    private User user;
+
     public JournalEntry() {
     }
 
-    // Constructor
     public JournalEntry(String journalText, String mood) {
         this.journalText = journalText;
         this.mood = mood;
     }
 
-    // Getter for id
     public Long getId() {
         return id;
     }
 
-    // Getter for journalText
     public String getJournalText() {
         return journalText;
     }
 
-    // Setter for journalText
     public void setJournalText(String journalText) {
         this.journalText = journalText;
     }
 
-    // Getter for mood
     public String getMood() {
         return mood;
     }
 
-    // Setter for mood
     public void setMood(String mood) {
         this.mood = mood;
     }
-    private LocalDateTime createdAt;
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
@@ -59,6 +63,46 @@ public class JournalEntry {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public String getAiEmotion() {
+        return aiEmotion;
+    }
+
+    public void setAiEmotion(String aiEmotion) {
+        this.aiEmotion = aiEmotion;
+    }
+
+    public Double getAiConfidence() {
+        return aiConfidence;
+    }
+
+    public void setAiConfidence(Double aiConfidence) {
+        this.aiConfidence = aiConfidence;
+    }
+
+    public String getExperienceTheme() {
+        return experienceTheme;
+    }
+
+    public void setExperienceTheme(String experienceTheme) {
+        this.experienceTheme = experienceTheme;
+    }
+
+    public String getExperienceSummary() {
+        return experienceSummary;
+    }
+
+    public void setExperienceSummary(String experienceSummary) {
+        this.experienceSummary = experienceSummary;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     @PrePersist

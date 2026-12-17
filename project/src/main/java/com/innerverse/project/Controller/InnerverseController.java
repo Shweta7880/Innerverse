@@ -70,4 +70,32 @@ public class InnerverseController {
     public Map<String, Long> getMoodStats() {
         return innerverseService.getMoodStats();
     }
+    @GetMapping("/journal/weekly-stats")
+    public Map<String, Long> getWeeklyEmotionStats() {
+        return innerverseService.getWeeklyEmotionStats();
+    }
+    @GetMapping("/journal/monthly-stats")
+    public Map<String, Object> getMonthlyEmotionStats() {
+        return innerverseService.getMonthlyEmotionStats();
+    }
+    @GetMapping("/journal/{id}/similar")
+    public JournalResponse getSimilarJournal(@PathVariable Long id) {
+
+        JournalEntry currentJournal = innerverseService.getJournalById(id);
+
+        JournalEntry similarJournal = innerverseService.findSimilarPastJournal(
+                id,
+                currentJournal.getJournalText()
+        );
+
+        if (similarJournal == null) {
+            return null;
+        }
+
+        return innerverseService.convertToResponse(similarJournal);
+    }
+    @GetMapping("/journal/recurring-patterns")
+    public List<Map<String, Object>> getRecurringPatterns() {
+        return innerverseService.getRecurringPatterns();
+    }
 }

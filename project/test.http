@@ -1,0 +1,7 @@
+
+POST http://localhost:8081/api/journal
+Content-Type: application/json
+
+{
+  "journalText": "I studied really hard for my exam, but I didn't get the result I expected. I feel disappointed and sad."
+}

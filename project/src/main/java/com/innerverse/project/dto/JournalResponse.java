@@ -6,6 +6,26 @@
         private Long id;
         private String journalText;
         private String mood;
+        private String aiEmotion;
+        private Double aiConfidence;
+        private String experienceTheme;
+        private String experienceSummary;
+
+        public String getAiEmotion() {
+            return aiEmotion;
+        }
+
+        public void setAiEmotion(String aiEmotion) {
+            this.aiEmotion = aiEmotion;
+        }
+
+        public Double getAiConfidence() {
+            return aiConfidence;
+        }
+
+        public void setAiConfidence(Double aiConfidence) {
+            this.aiConfidence = aiConfidence;
+        }
 
         public Long getId() {
             return id;
@@ -39,5 +59,20 @@
         public void setCreatedAt(LocalDateTime createdAt) {
             this.createdAt = createdAt;
         }
+        public String getExperienceTheme() {
+            return experienceTheme;
+        }
+
+        public void setExperienceTheme(String experienceTheme) {
+            this.experienceTheme = experienceTheme;
+        }
+        public String getExperienceSummary() {
+            return experienceSummary;
+        }
+
+        public void setExperienceSummary(String experienceSummary) {
+            this.experienceSummary = experienceSummary;
+        }
+
     }
 
