@@ -2,8 +2,7 @@
 package com.innerverse.project.model;
 
 import jakarta.persistence.*;
-import org.apache.catalina.User;
-
+import com.innerverse.project.entity.User;
 import java.time.LocalDateTime;
 
 @Entity
