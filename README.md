@@ -1,107 +1,127 @@
-# Innerverse — Personal Journaling & Mood Tracking
+# Innerverse ✦
+### Your Personal Space to Write, Reflect & Understand Yourself
 
-Innerverse is a full-stack personal journaling application designed to help users record their thoughts, track moods, and reflect on their experiences.
+Innerverse is an AI-powered personal journaling application designed to help users express their thoughts, understand their emotions, and recognize recurring experiences over time.
 
-## Features
+Unlike a traditional journaling application, Innerverse goes beyond storing entries. It uses AI-powered emotion analysis and experience-theme detection to help users revisit similar past experiences, reflect on what helped them, and gain a better understanding of their emotional journey.
 
-- **Journal entries:** Create and view journal entries.
-- **Mood classification:** Categorizes journal text into moods such as Happy, Sad, Anxious, and Neutral using keyword-based logic.
-- **Mood filtering:** Filter journal entries by mood.
-- **Reflection support:** Optional reflection fields to record what was tried and whether it helped.
-- **Timestamps:** Record when journal entries are created.
-- **REST API:** Backend endpoints built with Spring Boot.
-- **Database integration:** Uses Hibernate/JPA and an H2 database.
-- **API testing:** Endpoints tested using Postman.
+## ✨ Features
 
-## Tech Stack
+- **Personal Journaling:** Create, view, edit, delete, and search journal entries.
+- **AI Emotion Analysis:** Analyze journal entries to identify emotions and estimate model confidence.
+- **Experience Theme Detection:** Identify recurring themes such as feeling left behind and comparison with others.
+- **Recurring Experience Insights:** Recognize similar experiences across previous journal entries.
+- **Similar Past Entries:** Revisit earlier experiences and reflect on what helped at the time.
+- **Reflection Support:** Save personal reflections and answers to guided questions.
+- **Calendar View:** Explore journal entries by date.
+- **Mood Overview:** View emotional summaries and patterns.
+- **Weekly and Monthly Insights:** Explore summaries of journal activity over different periods.
+- **Dark and Light Themes:** Switch between themes for a comfortable writing experience.
+- **Journal Management:** Filter, search, and export journal entries.
 
-**Backend**
-- Java
-- Spring Boot
-- REST APIs
-- Hibernate and Spring Data JPA
+## 🛠️ Tech Stack
 
-**Database**
-- H2 Database
+| Component | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Java, Spring Boot |
+| API | REST APIs |
+| ORM | Spring Data JPA, Hibernate |
+| Database | H2 Database |
+| AI Service | Python, FastAPI |
+| Build Tool | Maven |
+| Development Tools | IntelliJ IDEA, Git, GitHub |
 
-**Frontend**
-- HTML
-- CSS
-- JavaScript
+## 🏗️ Architecture
 
-**Tools**
-- IntelliJ IDEA
-- Maven
-- Postman
-- Git and GitHub
+Innerverse uses a modular architecture with separate responsibilities for the user interface, application backend, database, and AI analysis service.
 
-## Project Structure
+- **Frontend:** Provides the journaling interface, calendar, insights, and theme controls.
+- **Spring Boot Backend:** Handles journal operations, reflections, database interactions, and communication with the AI service.
+- **H2 Database:** Stores journal entries and reflection data.
+- **Python FastAPI Service:** Processes journal text for AI-based emotion and experience-theme analysis.
 
-The application source is currently organized inside the `project/` directory.
+## 📂 Project Structure
 
-- `project/src/main/java/` — Java backend source code
-- `project/src/main/resources/` — Application configuration
-- `project/pom.xml` — Maven dependencies and build configuration
+```text
+Innerverse/
+│
+├── project/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/innerverse/project/
+│   │   │   │   ├── Controller/
+│   │   │   │   ├── ai/
+│   │   │   │   ├── config/
+│   │   │   │   ├── dto/
+│   │   │   │   ├── entity/
+│   │   │   │   ├── model/
+│   │   │   │   ├── repository/
+│   │   │   │   └── service/
+│   │   │   │
+│   │   │   └── resources/
+│   │   └── test/
+│   ├── pom.xml
+│   └── mvnw
+│
+└── README.md
+```
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Java JDK compatible with the project's Maven configuration
-- Git
+- Java JDK
+- Maven (or the included Maven Wrapper)
+- Python 3.11 for the AI service
 - A modern web browser
+- Git
 
-### Run the Backend
+### 1. Clone the Repository
 
-1. Clone the repository:
+```bash
+git clone https://github.com/Shweta7880/Innerverse.git
+cd Innerverse
+```
 
-   ```bash
-   git clone https://github.com/Shweta7880/Innerverse.git
-   ```
+### 2. Start the Spring Boot Backend
 
-2. Open a terminal in the cloned repository and enter the project directory:
+```bash
+cd project
+```
 
-   ```bash
-   cd Innerverse/project
-   ```
+On Windows PowerShell:
 
-3. Start the Spring Boot application on Windows:
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-   ```powershell
-   .\mvnw.cmd spring-boot:run
-   ```
+The backend runs at:
 
-4. The backend is configured to run at:
+`http://localhost:8081`
 
-   `http://localhost:8081`
+### 3. Start the AI Service
 
-### Run the Frontend
+The Python FastAPI service runs separately on port `8000`.
 
-Open the frontend's `index.html` file using a local development server, such as VS Code Live Server, if the frontend files are included in the repository. Ensure the backend is running.
+Start the service using its Python environment and dependencies. The backend communicates with its `/analyze` endpoint.
 
-## API Endpoints
+### 4. Open the Frontend
 
-| Method | Endpoint | Purpose |
+Open the frontend's `index.html` using a local development server, such as VS Code Live Server, if the frontend files are included in your local project.
+
+Make sure the required backend services are running.
+
+## 🔗 Backend API Endpoints
+
+Base URL: `http://localhost:8081`
+
+| Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/journal` | Create a journal entry |
 | GET | `/api/journal` | Retrieve journal entries |
-
-Backend base URL: `http://localhost:8081`
-
-## Database Note
-
-The current development configuration uses an in-memory H2 database. Journal data is reset when the backend application restarts.
-
-## Future Improvements
-
-- Weekly and monthly mood summaries
-- Historical emotional pattern insights
-- Improved responsive user interface
-- Persistent database storage
-- More comprehensive automated tests
-
-## Project Status
-
-Developed as a personal full-stack learning and portfolio project.
-
-This project is under active development, and features may evolve over time.
+| GET | `/api/journal/{id}` | Retrieve a specific entry |
+| PUT | `/api/journal/{id}` | Update a journal entry |
+| DELETE | `/api/journal/{id}` | Delete a journal entry |
+| GET | `/api/journal/mood/{mood}` | Filter entries by mood |
+| GET | `/api
